@@ -1,0 +1,5 @@
+{
+  "name": "GrandPay",
+  "description": "A digital wallet and financial payment application for sending, receiving, and managing money online.",
+  "requestFramePermissions": []
+}

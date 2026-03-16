@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and wallet information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "balance": { "type": "number", "description": "Current wallet balance" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "email", "balance"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Money transfer between users",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "description": "Sender UID" },
+        "toUid": { "type": "string", "description": "Receiver UID" },
+        "amount": { "type": "number", "description": "Transaction amount" },
+        "type": { "type": "string", "enum": ["send", "receive"], "description": "Transaction type" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"], "description": "Transaction status" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Transaction time" },
+        "note": { "type": "string", "description": "Optional note" },
+        "paymentMethod": { "type": "string", "description": "Wallet or Card ID" },
+        "recipientName": { "type": "string", "description": "Name of recipient" },
+        "recipientCardNumber": { "type": "string", "description": "Card number of recipient" }
+      },
+      "required": ["fromUid", "toUid", "amount", "timestamp"]
+    },
+    "Card": {
+      "title": "Card",
+      "description": "Linked payment card",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Owner UID" },
+        "cardNumber": { "type": "string", "description": "Masked or full card number" },
+        "cardHolder": { "type": "string", "description": "Name on card" },
+        "expiry": { "type": "string", "description": "MM/YY" },
+        "type": { "type": "string", "description": "Visa, Mastercard, etc." },
+        "balance": { "type": "number", "description": "Simulated card balance" }
+      },
+      "required": ["ownerUid", "cardNumber", "cardHolder", "expiry"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile and balance"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "History of all transactions"
+    },
+    "/cards/{cardId}": {
+      "schema": "Card",
+      "description": "User linked cards"
+    }
+  }
+}
